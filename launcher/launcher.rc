@@ -1,0 +1,14 @@
+1 ICON "SpaceNet.ico"
+#ifdef __G1
+101 RCDATA "..\\..\\Bin_G1\\obj\\SpacerUnionNet.dll"
+102 RCDATA "..\\..\\Bin_G1\\obj\\SpacerUnionInterface.dll"
+103 RCDATA "..\\..\\Bin_G1\\obj\\ZWE_CONTROLLER.DLL"
+#elif defined __G2A
+101 RCDATA "..\\..\\Bin_G2A\\obj\\SpacerUnionNet.dll"
+102 RCDATA "..\\..\\Bin_G2A\\obj\\SpacerUnionInterface.dll"
+103 RCDATA "..\\..\\Bin_G2A\\obj\\ZWE_CONTROLLER.DLL"
+#else
+101 RCDATA "..\\..\\Bin_G1A\\obj\\SpacerUnionNet.dll"
+102 RCDATA "..\\..\\Bin_G1A\\obj\\SpacerUnionInterface.dll"
+103 RCDATA "..\\..\\Bin_G1A\\obj\\ZWE_CONTROLLER.DLL"
+#endif
