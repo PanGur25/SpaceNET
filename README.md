@@ -24,14 +24,13 @@ The game needs Union 1.0l or newer.
 
 | File | Folder of the game |
 | --- | --- |
-| `SpaceNet.exe`, the folder `SpaceNet`, `SPACENET.PATCH` | `system` |
+| `SpaceNet.exe`, `SpaceNet_Union.dll`, `SpaceNet_Interface.dll`, `SPACENET.PATCH` | `system` |
 | `SpaceNet.vdf` | `Data` |
 | `spacer_net.ini` (Gothic 1 and 2) | `system` |
 
 Start `SpaceNet.exe`.
 
-Keep the folder `SpaceNet` next to `SpaceNet.exe`: it has the two DLLs of the editor. Do not put them into `Autorun`,
-or the editor will also start in the normal game.
+Do not put the DLLs into `system\Autorun`, or the editor will also start in the normal game.
 
 The editor takes files from `_work` first and only the missing ones from `*.vdf`, so a saved world is opened even if
 `worlds.vdf` has a world of the same name. Fonts (`FONT_*`) are the exception. A damaged model,
@@ -80,7 +79,7 @@ Then build the game you need. The results are written outside, into folders next
 | Path | Contents |
 | --- | --- |
 | `SpaceNet_Union` | the editor, built as `SpaceNet_Union.dll`; the gizmo is in `gizmo.c`, `gizmo.h`, `Gizmo.cpp` |
-| `launcher` | `SpaceNet.exe`: starts the game and loads the editor DLLs into it from the folder `SpaceNet` |
+| `launcher` | `SpaceNet.exe`: starts the game and loads the editor DLLs into it |
 | `tests` | tests of the group selection |
 
 ## Notes for developers

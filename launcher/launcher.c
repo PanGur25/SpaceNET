@@ -2,7 +2,7 @@
  * SpaceNet.exe - starts the game with the editor attached.
  * Built for Gothic 1 (__G1), Gothic Sequel (__G1A) or Gothic 2 NotR (__G2A).
  *
- * The editor DLLs lie in the folder "SpaceNet" next to this exe. The game is
+ * The editor DLLs lie next to this exe. The game is
  * created suspended, and SpaceNet_Union.dll is queued to be loaded by its main
  * thread before the entry point runs; it loads SpaceNet_Interface.dll itself.
  */
@@ -117,11 +117,11 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR args, int show)
 #endif
 
     for (int i = 0; i < ARRAYSIZE(g_dlls); i++) { /* the main DLL is the last: its path stays in "dll" */
-        if (swprintf(dll, MAX_PATH, L"%ls\\SpaceNet\\%ls", own, g_dlls[i]) < 0)
+        if (swprintf(dll, MAX_PATH, L"%ls\\%ls", own, g_dlls[i]) < 0)
             return fail(L"The path of the game folder is too long.", 0);
         if (!exists(dll)) {
             swprintf(cmd, 4096, L"The editor file was not found:\n%ls\n\n"
-                                L"Copy the folder \"SpaceNet\" next to SpaceNet.exe.", dll);
+                                L"Put it next to SpaceNet.exe.", dll);
             return fail(cmd, 0);
         }
     }

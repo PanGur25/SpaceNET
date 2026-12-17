@@ -165,7 +165,7 @@ namespace GOTHIC_ENGINE {
 	  SetDiskFirst();
 	 // cmd << "Game_Entry" << endl;
 
-	  // The DLLs lie in system\SpaceNet and are not known to Union,
+	  // The DLLs lie next to SpaceNet.exe and are not known to Union,
 	  // so the interface is loaded from there by full path
 	  CString folder = GetEditorFolder();
 
