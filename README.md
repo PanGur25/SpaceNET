@@ -1,10 +1,6 @@
 # SpaceNet
 
 **SpaceNet** is a world editor for **Gothic 1**, **Gothic Sequel** and **Gothic 2: Night of the Raven**.
-It opens a world (.ZEN) right in the game engine, so you see it as it looks in the game, and lets you place, move and
-set up objects, waypoints, light and materials.
-
-SpaceNet grew out of Spacer.NET, the editor made by Liker.
 
 The code is in two repositories:
 
