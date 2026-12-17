@@ -5,7 +5,7 @@
 The code is in two repositories:
 
 - **SpaceNet_Union**, this one: the editor itself (C++) and `SpaceNet.exe`, which starts the game with it;
-- **SpaceNet_Interface**: the windows of the editor (C#).
+- **[SpaceNet_Interface](https://github.com/PanGur25/SpaceNet_Interface)**: the windows of the editor (C#).
 
 ## Features
 
@@ -49,7 +49,7 @@ You need:
 - Visual Studio 2022 or its Build Tools with the C++ (x86) tools, and Python 3;
 - Union SDK 1.0l with the DirectX 7 SDK. If it is not in `%ALLUSERSPROFILE%\Union\SDK`, create `build_local.cmd`
   next to the scripts with the line `set "SDK=<folder that contains Union\v1.0l and DirectX7>"`;
-- the repository SpaceNet_Interface in the same folder as this one, built with its `build.cmd`.
+- the repository [SpaceNet_Interface](https://github.com/PanGur25/SpaceNet_Interface) in the same folder as this one, built with its `build.cmd`.
   Another place is set in `build_local.cmd`: `set "INTERFACE=<folder of SpaceNet_Interface>"`;
 - `SpacerNET.mod` and `spacer_net.ini` of the
   [SpacerNET release](https://forum.worldofplayers.de/forum/threads/1557793-WORLD-EDITOR-Spacer-NET) for Gothic 1,
@@ -85,12 +85,6 @@ Then build the game you need. The results are written outside, into folders next
 - `SpacerApp::PluginLoop()` is the main loop, `Export.cpp` has the functions for C#.
 - The plugin and the interface pass arguments through a stack: `Stack_PushInt`, `Stack_PushString` and so on.
 - The functions of the group selection are described in [docs/GROUP_SELECTION_API.md](docs/GROUP_SELECTION_API.md).
-
-## Credits
-
-- **Liker**: the original Spacer.NET ([postm1/SpacerNET_Union](https://github.com/postm1/SpacerNET_Union)).
-- **[Bezimienny111](https://github.com/Bezimienny111)**: group selection.
-- **PanGur**: SpaceNet: the separate program, the gizmo, the Gothic Sequel version, the Ukrainian interface.
 
 ## License
 

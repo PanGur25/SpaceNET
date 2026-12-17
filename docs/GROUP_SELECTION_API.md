@@ -1,6 +1,6 @@
 # Group-selection API and implementation
 
-[User guide](https://github.com/Bezimienny111/SpacerNET_Interface/blob/feature/group-selection/docs/GROUP_SELECTION.md) · [Polski](https://github.com/Bezimienny111/SpacerNET_Interface/blob/feature/group-selection/docs/GROUP_SELECTION.pl.md) · [Validation](VALIDATION.md)
+[User guide](https://github.com/PanGur25/SpaceNet_Interface/blob/main/docs/GROUP_SELECTION.md) · [Polski](https://github.com/PanGur25/SpaceNet_Interface/blob/main/docs/GROUP_SELECTION.pl.md) · [Validation](VALIDATION.md)
 
 ## Binary contract
 
@@ -19,7 +19,7 @@ Source locations:
 - [Selector declarations and method contracts](../SpaceNet_Union/MultiSelect.h)
 - [Selection, focus state, transforms and undo](../SpaceNet_Union/MultiSelect.cpp)
 - [Engine-independent filtering and rotation rules](../SpaceNet_Union/MultiSelectionRules.hpp)
-- [Managed declarations](https://github.com/Bezimienny111/SpacerNET_Interface/blob/feature/group-selection/SpacerNET_Interface/Common/Imports.cs)
+- [Managed declarations](https://github.com/PanGur25/SpaceNet_Interface/blob/main/SpaceNet_Interface/Common/Imports.cs)
 
 ## Native exports
 
