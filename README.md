@@ -86,6 +86,11 @@ Then build the game you need. The results are written outside, into folders next
 - The plugin and the interface pass arguments through a stack: `Stack_PushInt`, `Stack_PushString` and so on.
 - The functions of the group selection are described in [docs/GROUP_SELECTION_API.md](docs/GROUP_SELECTION_API.md).
 
+## Origins
+
+Based on [SpacerNET_Union](https://github.com/postm1/SpacerNET_Union) by Liker.
+The group selection comes from the [fork](https://github.com/Bezimienny111/SpacerNET_Union) by Bezimienny111.
+
 ## License
 
 MIT, see [LICENSE.md](LICENSE.md).
