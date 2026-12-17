@@ -480,7 +480,7 @@ namespace GOTHIC_ENGINE {
 
 		nextInsertBlocked = flag;
 
-		if (!theApp.isGrattControlActive && GetSelectedTool() != TM_ONEMODE)
+		if (GetSelectedTool() != TM_ONEMODE)
 			SetSelectedTool(TM_TRANSLATE);
 
 	}

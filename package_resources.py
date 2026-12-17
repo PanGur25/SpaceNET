@@ -4,7 +4,6 @@ Put SpacerNET.mod and spacer_net.ini of the release for Gothic 1 into original/ 
 For every game, Bin_G1, Bin_G1A and Bin_G2A next to this repository:
     SpaceNet.vdf           meshes and textures -> Data
     SPACENET.PATCH         engine patches      -> system
-    obj/ZWE_CONTROLLER.DLL  goes inside SpaceNet.exe
 Gothic 1 and 2 only:
     spacer_net.ini          settings            -> system
 
@@ -41,8 +40,6 @@ def count(folder):
 tree = read(0)
 system = next(c for n, _, c in tree if n.strip() == b"SYSTEM")
 patch = next(c for n, _, c in system if n.strip() == b"SPACERNET.PATCH")
-autorun = next(c for n, _, c in system if n.strip() == b"AUTORUN")
-controller = next(c for n, _, c in autorun if n.strip() == b"ZWE_CONTROLLER.DLL")
 tree = [e for e in tree if e[0].strip() != b"SYSTEM"]
 
 total = count(tree)
@@ -75,10 +72,10 @@ ini = re.sub(rb"(?m)^VDF=[^\n]*\n", b"", ini)            # no mod to load; Gothi
 ini = re.sub(rb"(?m)^((?:openLastZen|zenz)Path = )[^\r\n]*", rb"\1", ini)
 
 ini = re.sub(rb"(?m)^(Title|Description|Icon)=Spacer\.?NET", rb"\1=SpaceNet", ini)
+ini = re.sub(rb"(?m)^bToggleNewController[^\n]*\n", b"", ini)          # the old mouse control is removed
 ini2 = re.sub(rb"(?m)^Description=[^\r\n]*", b"Description=SpaceNet - A world Editor for Gothic 2 Night of the Raven", ini)
 
-common = [("SpaceNet.vdf", head + b"".join(table) + data), ("SPACENET.PATCH", patch),
-          (os.path.join("obj", "ZWE_CONTROLLER.DLL"), controller)]
+common = [("SpaceNet.vdf", head + b"".join(table) + data), ("SPACENET.PATCH", patch)]
 for folder, blobs in (("Bin_G1", common + [("spacer_net.ini", ini)]), ("Bin_G1A", common),
                       ("Bin_G2A", common + [("spacer_net.ini", ini2)])):
     os.makedirs(os.path.join(OUT, folder, "obj"), exist_ok=True)

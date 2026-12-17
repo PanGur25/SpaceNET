@@ -5,7 +5,7 @@ namespace GOTHIC_ENGINE {
 	// Add your code here . . .
 	
 
-	CString INTERFACE_DLL_NAME = "SpacerUnionInterface.dll";
+	CString INTERFACE_DLL_NAME = "SpaceNet_Interface.dll";
 
 	HOOK Ivk_CGameManager_Init AS(&CGameManager::Init, &CGameManager::Init_Spacer);
 

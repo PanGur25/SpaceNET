@@ -181,7 +181,6 @@ namespace GOTHIC_ENGINE {
 			int vobListSelectedIndex;
 			bool vobListVisualActive;
 			CString vobListVisualStr;
-			bool isGrattControlActive;
 			bool isNextCopyVobInsertNear;
 			bool nextInsertionIsTempPfx;
 			bool showRespawnOnVobs;
@@ -336,8 +335,6 @@ namespace GOTHIC_ENGINE {
 		void OnKeyRemove();
 		void RemoveAllMoverKeysWithSavePosition();
 		void RemoveAllMoverKeysWithSetZero();
-		void UpdateGrattController();
-		void ManagerGrattController();
 		void SendTrigger(int actionIndex);
 		void SetTriggerToKey(int key);
 		void OnAddMoverKey(int mode);

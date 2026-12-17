@@ -97,53 +97,10 @@ namespace GOTHIC_ENGINE {
 		SPACER_RAIN_TYPE_FULL
 	};
 
-	enum zEVobMotionMode {
-		zMM_NONE,
-		zMM_MOVE,
-		zMM_ROTATE,
-		zMM_SCALE
-	};
-
 	enum zEVobMotionHeading {
 		zMH_WORLD,
 		zMH_LOCALE,
 		zMH_VIEW
-	};
-
-	enum zEVobCollisionMode {
-		zVC_DEFAULT,
-		zVC_DISABLED,
-		zVC_ENABLED
-	};
-
-	enum zECamMotionMode {
-		zCM_DISABLED,
-		zCM_ENABLED
-	};
-
-	enum zEPickMode {
-		zPM_DISABLED,
-		zPM_VOBS,
-		zPM_POLYS
-	};
-
-	enum zEPickMethod {
-		zPM_CURSOR,
-		zPM_CROSSHAIR
-	};
-
-	struct zTWE_ControllerEvents {
-		Array<zCVob*>      SelectedVobs;
-		zCVob*             PickedVob;
-		zCPolygon*         PickedPolygon;
-		zEPickMode         PickMode;
-		zEPickMethod       PickMethod;
-		zEVobMotionMode    MotionMode;
-		zEVobMotionHeading MotionHeading;
-		zEVobCollisionMode CollisionMode;
-		zECamMotionMode    CameraMoving;
-		zVEC2              CursorPosition;
-		float              GizmoScale;
 	};
 
 
@@ -262,13 +219,3 @@ namespace GOTHIC_ENGINE {
 		SPACER_UI_ACTION_OPEN_MESH = 1
 	};
 }
-
-#if ENGINE == Engine_G1
-DllExport Gothic_I_Classic::zTWE_ControllerEvents ControllerEvents;
-#elif ENGINE == Engine_G1A
-DllExport Gothic_I_Addon::zTWE_ControllerEvents ControllerEvents;
-#elif ENGINE == Engine_G2
-DllExport Gothic_II_Classic::zTWE_ControllerEvents ControllerEvents;
-#elif ENGINE == Engine_G2A
-DllExport Gothic_II_Addon::zTWE_ControllerEvents ControllerEvents;
-#endif

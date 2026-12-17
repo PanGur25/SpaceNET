@@ -2,10 +2,9 @@
  * SpaceNet.exe - starts the game with the editor attached.
  * Built for Gothic 1 (__G1), Gothic Sequel (__G1A) or Gothic 2 NotR (__G2A).
  *
- * The editor DLLs are stored in this exe as resources. They are unpacked to a
- * temp folder, the game is created suspended, and SpacerUnionNet.dll is
- * queued to be loaded by its main thread before the entry point runs.
- * Nothing in the game folder is changed.
+ * The editor DLLs lie in the folder "SpaceNet" next to this exe. The game is
+ * created suspended, and SpaceNet_Union.dll is queued to be loaded by its main
+ * thread before the entry point runs; it loads SpaceNet_Interface.dll itself.
  */
 #define WIN32_LEAN_AND_MEAN
 #define UNICODE
@@ -35,11 +34,7 @@ static const wchar_t *const g_exes[] = { L"Gothic2.exe" };
 static const wchar_t *const g_exes[] = { L"gothic.exe" };
 #endif
 
-static const struct { int id; const wchar_t *name; } g_files[] = {
-    { 101, L"SpacerUnionNet.dll" },
-    { 102, L"SpacerUnionInterface.dll" },
-    { 103, L"ZWE_CONTROLLER.dll" },
-};
+static const wchar_t *const g_dlls[] = { L"SpaceNet_Interface.dll", L"SpaceNet_Union.dll" };
 
 static int fail(const wchar_t *text, DWORD code)
 {
@@ -85,55 +80,9 @@ static int find_game(const wchar_t *dir, wchar_t *exe)
     return result;
 }
 
-/* FNV-1a over all DLLs: every build gets its own folder, a running copy is never overwritten. */
-static unsigned hash_files(void)
-{
-    unsigned h = 2166136261u;
-    for (int i = 0; i < ARRAYSIZE(g_files); i++) {
-        HRSRC r = FindResourceW(NULL, MAKEINTRESOURCEW(g_files[i].id), RT_RCDATA);
-        const unsigned char *p = r ? LockResource(LoadResource(NULL, r)) : NULL;
-        DWORD n = r ? SizeofResource(NULL, r) : 0;
-        while (p && n--) h = (h ^ *p++) * 16777619u;
-    }
-    return h;
-}
-
-static int same_content(const wchar_t *path, const void *data, DWORD size)
-{
-    int same = 0;
-    DWORD got = 0;
-    HANDLE f = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL);
-    if (f == INVALID_HANDLE_VALUE) return 0;
-    if (GetFileSize(f, NULL) == size) {
-        void *b = HeapAlloc(GetProcessHeap(), 0, size);
-        if (b) {
-            same = ReadFile(f, b, size, &got, NULL) && got == size && !memcmp(b, data, size);
-            HeapFree(GetProcessHeap(), 0, b);
-        }
-    }
-    CloseHandle(f);
-    return same;
-}
-
-static int unpack(int id, const wchar_t *path)
-{
-    HRSRC r = FindResourceW(NULL, MAKEINTRESOURCEW(id), RT_RCDATA);
-    const void *data = r ? LockResource(LoadResource(NULL, r)) : NULL;
-    DWORD size = r ? SizeofResource(NULL, r) : 0, done = 0;
-    HANDLE f;
-    BOOL ok;
-    if (!data) return 0;
-    if (same_content(path, data, size)) return 1;
-    f = CreateFileW(path, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-    if (f == INVALID_HANDLE_VALUE) return 0;
-    ok = WriteFile(f, data, size, &done, NULL) && done == size;
-    CloseHandle(f);
-    return ok;
-}
-
 int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR args, int show)
 {
-    wchar_t sys[MAX_PATH], exe[MAX_PATH], tmp[MAX_PATH], dll[MAX_PATH], cmd[4096], *s;
+    wchar_t own[MAX_PATH], sys[MAX_PATH], exe[MAX_PATH], tmp[MAX_PATH], dll[MAX_PATH], cmd[4096], *s;
     STARTUPINFOW si = { sizeof si };
     PROCESS_INFORMATION pi;
     void *remote;
@@ -144,6 +93,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR args, int show)
     /* the exe may lie in "system" or in the game folder */
     GetModuleFileNameW(NULL, sys, MAX_PATH);
     if ((s = wcsrchr(sys, L'\\')) != NULL) *s = 0;
+    wcscpy(own, sys);
     found = find_game(sys, exe);
     if (!found) {
         if (wcslen(sys) + 8 < MAX_PATH) wcscat(sys, L"\\system");
@@ -166,13 +116,14 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, LPWSTR args, int show)
                     L"Replace it, or clear the line \"VDF=\" in it.", 0);
 #endif
 
-    GetTempPathW(MAX_PATH - 64, tmp);
-    swprintf(tmp + wcslen(tmp), 40, L"SpaceNet_%08x", hash_files());
-    CreateDirectoryW(tmp, NULL);
-    for (int i = ARRAYSIZE(g_files) - 1; i >= 0; i--) { /* the main DLL last: its path stays in "dll" */
-        swprintf(dll, MAX_PATH, L"%ls\\%ls", tmp, g_files[i].name);
-        if (!unpack(g_files[i].id, dll))
-            return fail(L"Can't unpack the editor files to the temp folder.", GetLastError());
+    for (int i = 0; i < ARRAYSIZE(g_dlls); i++) { /* the main DLL is the last: its path stays in "dll" */
+        if (swprintf(dll, MAX_PATH, L"%ls\\SpaceNet\\%ls", own, g_dlls[i]) < 0)
+            return fail(L"The path of the game folder is too long.", 0);
+        if (!exists(dll)) {
+            swprintf(cmd, 4096, L"The editor file was not found:\n%ls\n\n"
+                                L"Copy the folder \"SpaceNet\" next to SpaceNet.exe.", dll);
+            return fail(cmd, 0);
+        }
     }
 
     swprintf(cmd, 4096, L"\"%ls\" " GAME_ARGS L" %.3000ls", exe, args);

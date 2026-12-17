@@ -28,23 +28,6 @@ namespace GOTHIC_ENGINE {
 	  return path;
   }
 
-  // Adds the editor to the Union plugin list, as if Union had loaded it from Autorun
-  static void RegisterPlugin()
-  {
-	  struct TPluginEntry // same layout as CPlugin, its constructor is private
-	  {
-		  CStringA name;
-		  HPLUGIN module;
-	  };
-
-	  if (CPlugin::FindModule("SpacerUnionNet.dll")) return;
-
-	  TPluginEntry* entry = new TPluginEntry();
-	  entry->name = "SpacerUnionNet.dll";
-	  entry->module = (HPLUGIN)GetEditorModule();
-	  const_cast<CList<CPlugin>&>(CPlugin::GetPluginList()).Insert((CPlugin*)entry);
-  }
-
   // The editor takes files from _work first and only the missing ones from *.vdf. Otherwise a saved world is
   // opened from worlds.vdf in its old state. The exceptions:
   //   - fonts go to the archives first: they belong to the interface, _work may have old ones without the
@@ -182,24 +165,19 @@ namespace GOTHIC_ENGINE {
 	  SetDiskFirst();
 	 // cmd << "Game_Entry" << endl;
 
-	  // The DLLs are unpacked by SpaceNet.exe into one folder and are not known to Union,
-	  // so the neighbours are loaded from there by full path
+	  // The DLLs lie in system\SpaceNet and are not known to Union,
+	  // so the interface is loaded from there by full path
 	  CString folder = GetEditorFolder();
 
 	  theApp.module = LoadLibraryA(folder + INTERFACE_DLL_NAME);
 
 	  if (!theApp.module)
 	  {
-		  MessageBox(0, "Can't load SpacerUnionInterface.dll (.NET Framework 4 is required)", "SpaceNet", MB_ICONERROR);
+		  MessageBox(0, "Can't load SpaceNet_Interface.dll (.NET Framework 4 is required)", "SpaceNet", MB_ICONERROR);
 		  exit(0);
 	  }
 
 	  (voidFuncPointer)GetProcAddress(theApp.module, "UI_Initialize")();
-
-	  // the controller looks for the editor with CPlugin::FindModule
-	  RegisterPlugin();
-	  LoadLibraryA(folder + "ZWE_CONTROLLER.dll");
-
   }
 
   void Game_Init() {

@@ -1247,12 +1247,11 @@ namespace GOTHIC_ENGINE {
 		pluginsChecked = true;
 
 		
-		whiteArrayPlugins.Insert("SPACERUNIONNET.DLL");
-		whiteArrayPlugins.Insert("SPACERUNIONINTERFACE.DLL");
+		whiteArrayPlugins.Insert("SPACENET_UNION.DLL");
+		whiteArrayPlugins.Insert("SPACENET_INTERFACE.DLL");
 		whiteArrayPlugins.Insert("ZMOUSEFIX.DLL");
 		whiteArrayPlugins.Insert("ZBINKFIX.DLL");
 		whiteArrayPlugins.Insert("ZACTIVATECTRL.DLL");
-		whiteArrayPlugins.Insert("ZWE_CONTROLLER.DLL");
 
 
 		const CList<CPlugin>* pluginList = CPlugin::GetPluginList().GetNext();

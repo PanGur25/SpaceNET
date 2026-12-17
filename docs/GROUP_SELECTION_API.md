@@ -4,8 +4,8 @@
 
 ## Binary contract
 
-The feature spans two x86 DLLs: `SpacerUnionNet.dll` exports native operations and
-`SpacerUnionInterface.dll` supplies the group window, Objects tree integration and a viewport-input callback.
+The feature spans two x86 DLLs: `SpaceNet_Union.dll` exports native operations and
+`SpaceNet_Interface.dll` supplies the group window, Objects tree integration and a viewport-input callback.
 Use a matching pair. This feature does not introduce ABI negotiation with older interface DLLs.
 
 The functions below use `cdecl`, 32-bit `int` values, 32-bit `float` values and 32-bit unsigned VOB addresses.

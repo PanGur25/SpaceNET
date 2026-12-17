@@ -1032,11 +1032,6 @@ namespace GOTHIC_ENGINE {
 		//cmd << "SetSelectedTool: " << (int)tool << endl;
 
 		selectedTool = tool;
-
-		if (theApp.isGrattControlActive)
-		{
-			ControllerEvents.MotionMode = (zEVobMotionMode)tool;
-		}
 	}
 
 	SpacerToolMode GetSelectedTool()
@@ -1510,7 +1505,7 @@ namespace GOTHIC_ENGINE {
 			return;
 		}
 
-		if (pickMode == SWM_MULTISELECT && !theApp.isGrattControlActive)
+		if (pickMode == SWM_MULTISELECT)
 		{
 			if (theApp.GetSelectedVob())
 			{
@@ -1671,26 +1666,6 @@ namespace GOTHIC_ENGINE {
 		}
 		
 
-		if (theApp.isGrattControlActive && keys.KeyPressed("VOB_RESET_AXIS", true, true))
-		{
-			int motion = (int)ControllerEvents.MotionHeading + 1;
-
-			if (motion > 2)
-			{
-				motion = 0;
-			}
-
-			switch (motion)
-			{
-				case 0: print.PrintRed("WORLD"); break;
-				case 1: print.PrintRed("LOCAL"); break;
-				case 2: print.PrintRed("CAMERA"); break;
-			}
-
-			ControllerEvents.MotionHeading = (zEVobMotionHeading)motion;
-
-
-		}
 
 
 		if (keys.KeyPressed("VOB_COPY", true))
@@ -1816,7 +1791,7 @@ namespace GOTHIC_ENGINE {
 
 					if (theApp.options.GetIntVal("selectMoveWhenVobInsert"))
 					{
-						if (!theApp.isGrattControlActive && GetSelectedTool() != TM_ONEMODE)
+						if (GetSelectedTool() != TM_ONEMODE)
 							SetSelectedTool(TM_TRANSLATE);
 					}
 
@@ -1861,7 +1836,7 @@ namespace GOTHIC_ENGINE {
 					print.PrintRed(GetLang("VOB_NEAR_CAMERA"));
 				}
 			}
-			if (!theApp.isGrattControlActive && GetSelectedTool() != TM_ONEMODE)
+			if (GetSelectedTool() != TM_ONEMODE)
 				SetSelectedTool(TM_TRANSLATE);
 
 		}

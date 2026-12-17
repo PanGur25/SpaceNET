@@ -48,7 +48,6 @@ namespace GOTHIC_ENGINE {
 		this->vobListSelectedIndex = 0;
 		this->firstTimeZenSaved = false;
 		this->pluginsChecked = false;
-		this->isGrattControlActive = false;
 		this->isNextCopyVobInsertNear = false;
 		this->showRespawnOnVobs = false;
 		this->showRespawnOnVobsRadius = 7500;
@@ -187,23 +186,6 @@ namespace GOTHIC_ENGINE {
 
 		if (viewInfo) viewInfo->ClrPrintwin();
 
-		if (isGrattControlActive)
-		{
-			if (vob)
-			{
-
-				ControllerEvents.SelectedVobs.InsertEnd(vob);
-				ControllerEvents.MotionMode = zMM_MOVE;
-				ControllerEvents.PickMode = zPM_VOBS;
-
-			}
-			else
-			{
-				ControllerEvents.SelectedVobs.Clear();
-				ControllerEvents.PickedVob = NULL;
-			}
-		}
-		
 		
 		if (!dynamic_cast<zCVobWaypoint*>(pickedVob))
 		{
@@ -538,8 +520,6 @@ namespace GOTHIC_ENGINE {
 	}
 	void SpacerApp::Loop()
 	{
-		isGrattControlActive = theApp.options.GetIntVal("bToggleNewController");
-		
 
 		if (ogame && ogame->GetWorld() && ogame->GetCamera() && !isExit && !g_bIsPlayingGame)
 		{
@@ -547,11 +527,6 @@ namespace GOTHIC_ENGINE {
 
             if (GetPickMode() == SWM_MULTISELECT) {
                 if (GetSelectedVob()) SetSelectedVob(NULL);
-                ControllerEvents.SelectedVobs.Clear();
-                ControllerEvents.PickedVob = NULL;
-                ControllerEvents.PickMode = zPM_DISABLED;
-                ControllerEvents.MotionMode = zMM_NONE;
-                ControllerEvents.CameraMoving = zCM_DISABLED;
                 if (GameFocused() && !Selector.InputBlocked()) CameraMoving();
                 Selector.ManageKeys();
                 return;
@@ -559,14 +534,6 @@ namespace GOTHIC_ENGINE {
             Selector.InvalidateUndo(); // Other editing modes must not undo stale group snapshots.
 			if (GameFocused())
 			{
-				if (isGrattControlActive)
-				{
-					ControllerEvents.CameraMoving = zCM_ENABLED;
-					UpdateGrattController();
-
-					ManagerGrattController();
-				}
-				else
 				{
 					if (zinput->GetMouseButtonPressedLeft())
 					{
@@ -593,9 +560,6 @@ namespace GOTHIC_ENGINE {
 						}
 					}
 
-					ControllerEvents.CameraMoving = zCM_DISABLED;
-					ControllerEvents.SelectedVobs.Clear();
-					ControllerEvents.PickedVob = NULL;
 
 					CameraMoving();
 
@@ -940,105 +904,9 @@ namespace GOTHIC_ENGINE {
         return !blocked || blocked() != 0;
     }
 
-	void SpacerApp::UpdateGrattController()
-	{
-		theApp.TryPickMouse();
-
-		float ax = screen->anx(pickTryEntry.ax);
-		float ay = screen->any(pickTryEntry.ay);
-
-		//print.PrintRed(Z ax + " " + Z ay);
-
-		ControllerEvents.CursorPosition = zVEC2(ax, ay);
-		ControllerEvents.PickedVob = pickedVob;
-        ControllerEvents.PickMode = GetPickMode() == SWM_VOBS ? zPM_VOBS : zPM_POLYS;
-
-
-	}
-
 	SpacerWorkMode SpacerApp::GetPickMode()
 	{
 		return (SpacerWorkMode)theApp.options.GetIntVal("bToggleWorkMode");
-	}
-
-	void SpacerApp::ManagerGrattController()
-	{
-		static uint lastClickTime = Invalid;
-		static bool leftMouse = false;
-
-		bool doubleClick = false;
-
-		if (zinput->GetMouseButtonToggledLeft()) {
-			uint clickTime = Timer::GetTime();
-
-			if (clickTime - lastClickTime < 250)
-				doubleClick = true;
-
-			lastClickTime = clickTime;
-		}
-
-		bool leftMousePressed = zinput->GetMouseButtonPressedLeft();
-
-
-		if (!pickedVob)
-		{
-			if (leftMousePressed)
-			{
-				auto pickMode = theApp.GetPickMode();
-
-				if (pickMode == SWM_VOBS)
-				{
-					theApp.PickVob();
-				}
-				else if (pickMode == SWM_MATERIALS)
-				{
-					theApp.PickMaterial();
-				}
-
-				zinput->ClearKey(MOUSE_LEFT);
-				ClearLMB();
-
-			}
-		}
-		else
-		{
-			if (leftMousePressed)
-			{
-				if (!leftMouse && zinput->KeyPressed(KEY_LSHIFT))
-				{
-					if (!dynamic_cast<zCVobLevelCompo*>(theApp.pickedVob))
-					{
-						theApp.vobToCopy = theApp.pickedVob;
-						theApp.isVobParentChange = false;
-						
-			
-						SetSelectedVob(NULL);
-
-						isNextCopyVobInsertNear = true;
-						HandleInsertVobCopy(NULL);
-						isNextCopyVobInsertNear = false;
-						leftMouse = true;
-					}
-
-				}
-			}
-			else
-			{
-				leftMouse = false;
-			}
-
-			if (doubleClick)
-			{
-				doubleClick = false;
-
-				if (theApp.pickedVob) theApp.pickedVob->drawBBox3D = false;
-
-				SetSelectedVob(NULL);
-				zinput->ClearKey(MOUSE_LEFT);
-				ClearLMB();
-
-			}
-		}
 	}
 
 	void SpacerApp::RemoveMobInterHelpVobs()
@@ -2118,11 +1986,6 @@ namespace GOTHIC_ENGINE {
 			}
 		}
 		*/
-
-		if (!foundVob && isGrattControlActive)
-		{
-			SetSelectedVob(NULL);
-		}
 
 		
 

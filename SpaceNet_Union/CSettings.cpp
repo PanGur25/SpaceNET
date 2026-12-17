@@ -417,9 +417,6 @@ namespace GOTHIC_ENGINE {
         set = new CSetting(TYPE_INT, "SPACER", "multiSelectionThroughWalls", "0");
         list.Insert("multiSelectionThroughWalls", set);
 
-		set = new CSetting(TYPE_INT, "SPACER", "bToggleNewController", "0");
-		list.Insert("bToggleNewController", set);
-
 		set = new CSetting(TYPE_INT, "SPACER", "bAddPlayerForPlugins", "0");
 		list.Insert("bAddPlayerForPlugins", set);
 
